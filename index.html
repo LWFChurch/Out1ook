@@ -1,0 +1,110 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#08091b">
+  <meta name="description" content="A tiny retro browser-game arcade.">
+  <title>Pixel Arcade</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+  <script src="app.js" defer></script>
+</head>
+<body>
+  <div class="stars" aria-hidden="true"></div>
+
+  <header class="site-header">
+    <a class="brand" href="#home" aria-label="Pixel Arcade home">
+      <span class="brand-mark">P<span>•</span></span>
+      <span>PIXEL ARCADE</span>
+    </a>
+    <nav class="top-nav" aria-label="Main navigation">
+      <a href="#games">GAMES</a>
+      <a href="#favorites">FAVORITES</a>
+      <a href="#about">ABOUT</a>
+    </nav>
+  </header>
+
+  <main id="home" class="page-shell">
+    <section class="hero panel">
+      <p class="eyebrow">A LITTLE PLACE TO PLAY</p>
+      <h1>WELCOME, PLAYER<span class="blink">_</span></h1>
+      <p class="hero-subtitle">Pick a game. Ignore your responsibilities for a bit.</p>
+      <div class="hero-stats" aria-label="Your visit">
+        <div class="stat"><span class="stat-label">TIME HERE</span><strong id="time-counter">00:00</strong></div>
+        <div class="stat"><span class="stat-label">GAMES</span><strong id="game-count">0</strong></div>
+        <div class="stat"><span class="stat-label">FAVORITES</span><strong id="favorite-count">0</strong></div>
+      </div>
+    </section>
+
+    <section id="games" class="library-section">
+      <div class="section-heading">
+        <div>
+          <p class="eyebrow">THE COLLECTION</p>
+          <h2>GAME LIST</h2>
+        </div>
+        <span class="pixel-tag">PRESS PLAY</span>
+      </div>
+
+      <div class="search-wrap">
+        <span class="search-icon" aria-hidden="true">⌕</span>
+        <input id="search-input" type="search" placeholder="Search for a game..." autocomplete="off" aria-label="Search games">
+        <kbd>/</kbd>
+      </div>
+
+      <div class="filter-row" id="filter-row" aria-label="Filter games">
+        <button class="filter-chip active" data-filter="all" type="button">ALL</button>
+        <button class="filter-chip" data-filter="clicker" type="button">CLICKER</button>
+        <button class="filter-chip" data-filter="arcade" type="button">ARCADE</button>
+        <button class="filter-chip" data-filter="puzzle" type="button">PUZZLE</button>
+      </div>
+
+      <div id="game-list" class="game-list" aria-live="polite"></div>
+      <p id="empty-state" class="empty-state" hidden>No games match that search.</p>
+    </section>
+
+    <section id="favorites" class="favorites-section panel">
+      <div class="section-heading compact-heading">
+        <div>
+          <p class="eyebrow">YOUR SHORTLIST</p>
+          <h2>FAVORITES <span class="heading-note">(SAVED ON THIS DEVICE)</span></h2>
+        </div>
+        <span class="favorite-star" aria-hidden="true">★</span>
+      </div>
+      <div id="favorite-list" class="favorite-list">
+        <p class="muted-note">Nothing here yet. Tap the ☆ beside a game to save it.</p>
+      </div>
+    </section>
+
+    <section id="about" class="about-section">
+      <p class="eyebrow">HOW THIS WORKS</p>
+      <p>This is a simple game directory. Games are loaded from their listed host when you press Play; some sites may block embedding, so the new-tab button is there as a backup.</p>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <span>PIXEL ARCADE</span>
+    <span>MADE FOR THE BROWSER <span class="footer-heart">♥</span></span>
+  </footer>
+
+  <section id="player" class="player-screen" hidden aria-label="Game player">
+    <div class="player-topbar">
+      <button id="back-button" class="ui-button secondary" type="button">← LIBRARY</button>
+      <div class="player-title-wrap">
+        <span class="eyebrow">NOW PLAYING</span>
+        <strong id="player-title">GAME</strong>
+      </div>
+      <div class="player-actions">
+        <a id="new-tab-link" class="ui-button secondary" href="#" target="_blank" rel="noopener noreferrer">OPEN TAB ↗</a>
+        <button id="fullscreen-button" class="ui-button" type="button">FULLSCREEN ⛶</button>
+      </div>
+    </div>
+    <div class="game-frame-wrap">
+      <iframe id="game-frame" title="Selected game" allow="autoplay; fullscreen; gamepad; clipboard-read; clipboard-write; pointer-lock" allowfullscreen></iframe>
+    </div>
+    <p class="embed-hint">Game not appearing? The host may block embedded play. Try <a id="fallback-link" href="#" target="_blank" rel="noopener noreferrer">opening it in a new tab</a>.</p>
+  </section>
+</body>
+</html>
